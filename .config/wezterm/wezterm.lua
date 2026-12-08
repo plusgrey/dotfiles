@@ -129,6 +129,11 @@ config.keys = {
 	-- 垂直分屏 (上下) - Kitty: Ctrl+Shift+V (此处改为 S 以避免与粘贴冲突)
 	{ key = "s", mods = "CTRL|SHIFT", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
 
+	-- Pane navigation and swapping
+	{ key = "s", mods = "CTRL|ALT", action = act.PaneSelect({ mode = "SwapWithActive" }) },
+	{ key = "LeftArrow", mods = "CTRL|ALT", action = act.ActivatePaneDirection("Left") },
+	{ key = "RightArrow", mods = "CTRL|ALT", action = act.ActivatePaneDirection("Right") },
+
 	-- 切换窗口 (Navigation)
 	{ key = "LeftArrow", mods = "CTRL|SHIFT", action = act.ActivateTabRelative(-1) },
 	{ key = "RightArrow", mods = "CTRL|SHIFT", action = act.ActivateTabRelative(1) },
